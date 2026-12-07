@@ -1956,7 +1956,7 @@ function pixelSetMood(mood,linger=3400){pixelMood=mood;pixelMoodExpiry=Date.now(
 function pixelUpdate(now){if(now-pixelLastDraw<85)return;pixelLastDraw=now;const id=st.companion,mood=Date.now()<pixelMoodExpiry?pixelMood:'calm';
  const isTalking=speechState&&Date.now()<speechState.endsAt&&speechState.pos<speechState.chars.length;
  renderCharacterPixel($('assistantPortrait'),id,mood,now,isTalking);
- if($('victoryModal').classList.contains('show'))drawVictoryPortrait($('victoryPortrait'),id,now);
+
 }
 function drawVictoryPortrait(canvas,id,now){if(!canvas)return;const w=384,h=340;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
  const accents={rin:['#0c1d30','#36c9f1','#93e4ff'],noa:['#26192c','#e4b1fa','#f7d5ff'],sui:['#1b3026','#d9bf7b','#bff8d4']};const [bg,glow,lit]=accents[id];ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
@@ -2658,7 +2658,7 @@ function startFinaleReveal(resuming=false){
  },Math.max(resuming?80:200,due-Date.now()));
 }
 
-function showVictory(){completePictureDrawn=false;drawVictoryPortrait($('victoryPortrait'),st.companion,performance.now());
+function showVictory(){completePictureDrawn=false;
  $('victoryModal').classList.add('show');$('victoryCount').textContent=st.cleared+' / '+TARGETS.length+' CRACKED';$('victorySecret').textContent=st.finale?.key?'最終64文字・共鳴パスワード 解錠成功':'LAST PASSWORD: '+st.lastWinner;
  const secs=Math.max(0,Math.floor(((st.finishedAt||Date.now())-st.started)/1000)),actions=(st.actions||st.userChars||0);
  const clock=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
@@ -2809,8 +2809,11 @@ function installVictoryLayout(){
  // Capture live document references before moving their nodes into detached containers.
  const again=$('playAgain'),copy=$('copyPasswords');
  originals.slice(0,cut).forEach(el=>left.append(el));originals.slice(cut).forEach(el=>right.append(el));
- left.append(again);right.insertBefore(copy,right.querySelector('#passwordHistory'));
- columns.append(left,right);box.append(nav,columns);
+ const text=document.createElement('div');text.className='victory-text';
+  [...left.children].filter(el=>!el.classList.contains('victory-art')).forEach(el=>text.append(el));
+  left.append(text);right.insertBefore(copy,right.querySelector('#passwordHistory'));
+  const footer=document.createElement('div');footer.className='victory-footer';footer.append(again);
+ columns.append(left,right);box.append(nav,columns,footer);
 }
 function installShell(){if(installedShell)return;installedShell=true;
  const app=$('gameApp'),board=document.createElement('div');board.className='game-board';board.id='gameBoard';
@@ -2878,7 +2881,7 @@ function pixelUpdate(now){if(now-pixelLastDraw<85)return;pixelLastDraw=now;
  const id=st.companion,mood=Date.now()<pixelMoodExpiry?pixelMood:'calm';
  const talking=speechState&&Date.now()<speechState.endsAt&&speechState.pos<speechState.chars.length;
  renderCharacterPixel($('assistantPortrait'),id,mood,now,!!talking);syncFeverArt();
- if($('victoryModal').classList.contains('show')&&pixelLastDraw%800<86)drawVictoryPortrait($('victoryPortrait'),id,now);
+
 }
 // Completion is a separate STATIC code-painted pixel illustration with all three companions.
 let completePictureDrawn=false;
@@ -3210,7 +3213,7 @@ function pc10UpdateEffects(now){
  const title=$('titleScreen');if(title?.classList.contains('show'))pc10DrawEnergy($('titleEnergyCanvas'),now,'title','rin');
  const fever=!!st?.auto&&!st.victory;
  if(fever)pc10DrawEnergy($('feverEnergyCanvas'),now,'fever',pc10ArtKey(st.companion));
- const win=$('victoryModal');if(win?.classList.contains('show'))pc10DrawEnergy($('victoryEnergyCanvas'),now,'victory',pc10ArtKey(st.companion));
+ 
 }
 function pixelUpdate(now){
  if(now-pixelLastDraw<68)return;pixelLastDraw=now;
@@ -3218,7 +3221,7 @@ function pixelUpdate(now){
  const talking=speechState&&Date.now()<speechState.endsAt&&speechState.pos<speechState.chars.length;
  renderCharacterPixel($('assistantPortrait'),id,mood,now,!!talking);
  syncFeverArt();pc10UpdateEffects(now);
- if($('victoryModal').classList.contains('show'))drawVictoryPortrait($('victoryPortrait'),id,now);
+
 }
 
 
@@ -4178,13 +4181,15 @@ const PC_CAMPAIGN_ART={
 };
 function pcInstallEndingArt(){
  const host=document.querySelector('#victoryModal .victory-art');if(!host||$('pcCampaignArt'))return;
- const img=document.createElement('img');img.id='pcCampaignArt';img.className='pc-campaign-art';img.alt='相棒との旅の一枚絵';
+ const img=document.createElement('img');img.id='pcCampaignArt';img.className='pc-campaign-art';img.alt='相棒との旅の一枚絵';img.width=320;img.height=640;img.style.visibility='hidden';
  host.insertBefore(img,host.firstChild);
  host.querySelectorAll('canvas').forEach(c=>c.classList.add('pc-original-victory-art'));
 }
 function pcSetEndingArt(id){
  pcInstallEndingArt();
- const img=$('pcCampaignArt');if(img)img.src=PC_CAMPAIGN_ART[id]||PC_CAMPAIGN_ART.rin;
+ const img=$('pcCampaignArt');if(!img)return;
+ const src=Object.prototype.hasOwnProperty.call(PC_CAMPAIGN_ART,id)?PC_CAMPAIGN_ART[id]:null;
+ if(src){img.src=src;img.style.visibility='visible';}else{img.removeAttribute('src');img.style.visibility='hidden';}
 }
 const PC_ENDINGS={
  rin:{
@@ -4546,7 +4551,7 @@ showVictory=function(){
  pcBaseShowVictory();
  const story=PC_ENDINGS[id]?.[runNo===1?'first':'second']||PC_ENDINGS.rin.first;
  $('victoryTitle').textContent=story.title;
- const lead=$('victoryModal').querySelector('.modal-box > p');
+ const lead=$('victoryModal').querySelector('.victory-text > p');
  if(lead)lead.textContent=story.lead;
  let reflection=story.body;
  const choice=pcChoiceEpilogue();if(choice)reflection+=' '+choice;
@@ -4961,7 +4966,7 @@ function tick(now){
  const stage=document.getElementById('spectacle');
  if(stage){let cut=document.getElementById('pc20FeverStage');
  if(cut)cut.style.display='none';}
- if(document.getElementById('victoryModal')?.classList.contains('show'))render(document.getElementById('victoryPortrait'),'victory',index);
+ 
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -5526,6 +5531,27 @@ body[data-companion='sui'] #gameApp .assistant-dock::after{
  text-shadow:none!important;
 }
 
+
+/* Ending only: viewport-sized shell, reserved portrait, independent text scroll. */
+#victoryModal.modal{inset:0!important;width:100%!important;height:100dvh!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;transform:none!important;padding:12px!important;overflow:hidden!important}
+#victoryModal .victory-v8{width:min(990px,100%)!important;height:min(790px,calc(100dvh - 24px))!important;max-height:calc(100dvh - 24px)!important;min-height:0!important;display:grid!important;grid-template-rows:48px minmax(0,1fr) 52px!important;gap:8px!important;padding:12px!important;overflow:hidden!important;animation:none!important}
+#victoryModal .victory-nav{margin:0!important;min-width:0!important;min-height:0!important}
+#victoryModal .victory-nav button{min-width:0;font-size:clamp(12px,2vw,20px)!important}
+#victoryModal .victory-columns{display:grid!important;grid-template: minmax(0,1fr) / minmax(0,1fr)!important;min-height:0!important;overflow:hidden!important}
+#victoryModal .victory-overview,#victoryModal .victory-passwords{position:static!important;inset:auto!important;min-height:0!important;min-width:0!important;padding:10px!important}
+#victoryModal .victory-overview{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:12px!important;align-content:stretch!important;align-items:stretch!important;overflow:hidden!important}
+#victoryModal .victory-overview>.victory-art{grid-column:1!important;grid-row:1!important;align-self:stretch!important;justify-self:stretch!important;width:100%!important;max-width:none!important;min-height:0!important;min-width:0!important;margin:0!important;overflow:hidden!important;display:flex!important;justify-content:center!important;gap:4px!important;container-type:size}
+#victoryModal #victoryPortrait,#victoryModal #victoryEnergyCanvas{display:none!important}
+#victoryModal #pcCampaignArt{display:block!important;flex:none!important;position:static!important;transform:none!important;width:min(100%,320px,calc((100cqh - 24px) / 2))!important;height:auto!important;aspect-ratio:1/2!important;object-fit:contain!important;object-position:center!important;max-height:none!important;box-shadow:none!important}
+#victoryModal .victory-art-title{flex:none;font-size:9px!important;line-height:12px;white-space:nowrap}
+#victoryModal .victory-text{grid-column:2;grid-row:1;height:100%;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overflow-anchor:none;contain:size;overflow-wrap:anywhere;text-align:center}
+#victoryModal .victory-text>p{white-space:normal!important;overflow-wrap:anywhere!important}
+#victoryModal .victory-text #victoryStats,#victoryModal .victory-text #victoryReflection{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#victoryModal .victory-passwords{overflow-y:auto!important;scrollbar-gutter:stable;overflow-anchor:none}
+#victoryModal .victory-footer{display:flex;min-height:0;min-width:0;align-items:stretch;justify-content:center;overflow:hidden}
+#victoryModal .victory-footer #playAgain{width:100%;min-width:0;margin:0!important;padding:6px!important;font-size:clamp(12px,2vw,18px)!important;line-height:1.2}
+#victoryModal .victory-v8[data-tab='record'] .victory-passwords,#victoryModal .victory-v8[data-tab='passes'] .victory-overview{display:none!important}
+@media(max-width:540px){#victoryModal .victory-v8{padding:8px!important;gap:6px!important}#victoryModal .victory-overview{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,45%) minmax(0,1fr)!important;gap:6px!important}#victoryModal .victory-text{grid-column:1;grid-row:2}}
 </style>
 
 </body>
