@@ -3499,49 +3499,126 @@ if(new URLSearchParams(location.search).get('qa')==='1'){window.__PC_QA_VERSION=
  // t and d are quarter-note beats. Each passage loops with a sustained bass or pulse.
  const CLASSIC_SCORES=(()=>{
   const score=(bpm,length)=>({bpm,length,events:[]});
-  const add=(s,t,m,d=1,v=.55,voice='keys')=>s.events.push([t,m,d,v,voice]);
-  const title=score(86,32);
-  // Bach, Well-Tempered Clavier I, BWV846: opening broken-chord pattern.
-  const chords=[ [48,52,55,60,64], [48,53,57,62,65], [47,50,55,62,65], [48,52,55,60,64],
-                 [48,52,57,60,64], [48,54,57,62,66], [47,50,55,59,62], [48,52,55,60,64] ];
-  chords.forEach((ch,bar)=>{
-   const start=bar*4,arp=[0,1,2,3,4,2,3,4,0,1,2,3,4,2,3,4];
-   arp.forEach((i,k)=>add(title,start+k*.25,ch[i],.29,k%4===0?.43:.29,'harpsi'));
-   add(title,start,ch[0]-12,3.8,.23,'soft');
+  const add=(s,t,m,d,v,voice)=>s.events.push([t,m,Math.min(d,s.length-t-.04),+v.toFixed(3),voice]);
+  const swell=(i,n)=>.76+.24*Math.sin(Math.PI*i/(n-1))+.10*Math.exp(-Math.pow((i/n-.68)/.13,2));
+  // BWV846: opening harmonic sequence, then minor-key excursion and a composed dominant turnaround.
+  const title=score(86,80);
+  // A (0–16): BWV846 opening voicings. B (16–40): cantabile and moving bass.
+  // Climax (40–64): ascending sequences, fuller chords. A' (64–80): transformed return.
+  const chords=[[48,60,64,67,72],[48,60,62,69,77],[47,59,62,67,77],[48,60,64,67,76],
+   [48,60,64,69,76],[48,62,66,69,74],[47,59,62,67,74],[45,60,64,69,72],
+   [50,57,62,66,74],[43,59,62,67,71],[43,58,64,67,73],[41,57,62,65,74],
+   [42,57,60,66,75],[43,59,62,67,79],[44,59,62,65,77],[45,60,64,69,81],
+   [41,60,65,69,77],[38,57,62,65,74],[43,59,62,65,74],[43,55,59,65,71]];
+  const melody=[[76,74,72],[74,77,76],[74,71,74],[76,79,76],[76,81,79],[78,81,78],[79,74,71],[72,76,81],[78,76,74],[71,74,79],[73,76,79],[77,74,81],[75,78,81],[79,83,86],[77,80,83],[81,84,88],[84,81,77],[81,77,74],[79,74,71],[74,71,67]];
+  chords.forEach((c,i)=>{const b=i*4,w=[.79,.83,.87,.91,.78,.82,.87,.92,.97,1,1.02,1.05,1.09,1.14,1.12,1.16,.91,.85,.78,.71][i];
+   const put=(t,m,d,v,voice)=>add(title,b+t,m,d,v*w,voice);
+   if(i<4){ // faithful opening figuration; alternating register on the answer
+    const pattern=[0,1,2,3,4,2,3,4,0,1,2,3,4,2,3,4];
+    pattern.forEach((j,k)=>put(k/4,c[j],.23,k%8===0?.39:.27,'harpsi'));
+    put(0,c[0]-12,3.65,.22,'soft');
+    if(i>=2)put(2,c[3],1.75,.12,'strings');
+   }else if(i<10){ // contrasting half-beat broken chords, singing upper line, walking bass
+    const pat=i%2?[3,2,1,2,4,3,2,1]:[1,3,2,4,2,3,1,2];
+    pat.forEach((j,k)=>put(k*.5,c[j],.42,.20,'keys'));
+    put(0,c[0]-12,1.65,.23,'soft');put(2,c[0]-5,1.7,.18,'soft');
+    melody[i].forEach((m,k)=>put([0,1.5,2.75][k],m,[1.42,1.18,1.15][k],.32,'strings'));
+    put(.1,c[2],3.55,.11,'strings');
+   }else if(i<16){ // orchestral climax: chordal downbeats and answering sixteenth-note flourishes
+    put(0,c[0]-12,1.7,.25,'soft');put(2,c[0],1.7,.22,'soft');
+    [1,2,3].forEach(j=>{put(0,c[j],1.3,.16,'keys');put(2,c[j],.85,.15,'harpsi');put(.08,c[j],3.65,.095,'strings')});
+    melody[i].forEach((m,k)=>put([0,1.5,3][k],m,[1.4,1.4,.88][k],.38,'strings'));
+    [1,2,3,4,3,2].forEach((j,k)=>put(1.25+k*.25,c[j]+12,.20,.22,'harpsi'));
+   }else{ // A' compressed arpeggios, descending reply and dominant pickup
+    const pat=i===19?[4,3,2,1,3,2,1,0]:i%2?[1,3,4,2,3,1,2,0]:[0,2,3,4,3,2,1,3];
+    pat.forEach((j,k)=>put(k*.5,c[j],.40,.27,'harpsi'));
+    put(0,c[0]-12,3.65,.21,'soft');put(.1,c[2],3.45,.10,'strings');
+    melody[i].forEach((m,k)=>put([0,1.5,2.75][k],m,[1.4,1.15,1.05][k],.25,'keys'));
+   }
   });
-  const rin=score(54,24);
-  // Beethoven, Moonlight Sonata mvt. 1: C# minor sustained bass, flowing triplets.
-  const moon=[[37,56,61,64],[37,56,61,64],[35,54,59,62],[35,54,59,62],
-              [33,52,57,61],[33,52,57,61],[32,52,56,59],[32,52,56,59]];
-  moon.forEach((ch,i)=>{
-   const b=i*3;add(rin,b,ch[0],2.93,.35,'soft');
-   for(let j=0;j<9;j++)add(rin,b+j/3,ch[1+j%3],.47,.24,'soft');
-   if(i%2===0)add(rin,b,ch[3]+12,2.75,.15,'strings');
+  // Moonlight I: triplets, opening repeated-note melody and a contrasting E-major / minor excursion.
+  const rin=score(54,60);
+  const moon=[[37,56,61,64],[37,56,61,64],[35,56,61,64],[35,56,61,64],
+   [33,57,61,64],[30,57,61,66],[32,56,60,66],[32,56,60,64],
+   [37,56,61,64],[37,56,61,64],[35,56,59,64],[35,56,59,64],
+   [40,56,59,64],[39,54,59,63],[37,56,61,64],[33,57,61,64],
+   [30,54,57,61],[32,56,60,63],[37,56,61,64],[32,56,60,63]];
+  const moonTop=[0,0,0,0,68,68,68,68,68,69,68,66,68,71,73,72,69,68,64,63];
+  moon.forEach((c,i)=>{const b=i*3,w=swell(i,moon.length),put=(t,m,d,v,voice)=>add(rin,b+t,m,d,v*w,voice);
+   put(0,c[0],i>=12&&i<17?1.42:2.8,.30,'soft');
+   if(i>=12&&i<17)put(1.5,c[0]+7,1.35,.19,'soft');
+   const pat=i<4||i>=17?[1,2,3]:i<12?[2,1,3]:[1,3,2];
+   for(let j=0;j<9;j++)put(j/3,c[pat[j%3]]+(i>=12&&i<17&&j>=6?12:0),.34,.20,'soft');
+   if(i>=4){put(.08,c[1],2.7,.10,'strings');put(.08,c[2],2.7,.10,'strings');}
+   if(moonTop[i]){put(0,moonTop[i],i===4||i===8?1.85:2.72,.30,'strings');if(i===4||i===8)put(2,moonTop[i],.76,.23,'keys');}
+   if(i>=8&&i<12)put(1.5,c[3]+12,1.15,.13,'keys');
+   if(i>=12&&i<17){put(.75,c[2]+12,.65,.16,'keys');put(2,c[1]+12,.78,.14,'strings');}
   });
-  const noa=score(124,16);
-  // Mozart, Piano Sonata K331, finale (Rondo alla Turca): opening A minor motive.
-  const line=[71,69,68,69,72,74,76,74,72,71,69,71,72,69,69,68,
-              71,69,68,69,72,74,76,74,72,71,69,71,72,69,69,76];
-  line.forEach((m,i)=>add(noa,i*.5,m,.42,i%4===0?.52:.40,'harpsi'));
-  for(let bar=0;bar<8;bar++){
-   let root=[45,45,40,45,45,45,40,45][bar];let b=bar*2;
-   add(noa,b,root,1.3,.24,'keys');
-   [0,.5,1,1.5].forEach((x,j)=>add(noa,b+x,root+[0,7,12,7][j],.26,.18,'keys'));
-  }
-  const sui=score(68,24);
-  // Satie, Gymnopedie No.1: quiet major-seventh waltz and slow melody.
-  const satieBass=[43,50,43,50,43,50,43,50];
-  satieBass.forEach((root,i)=>{const b=i*3;add(sui,b,root,2.35,.29,'soft');
-   add(sui,b+1,root+12,1.52,.19,'soft');add(sui,b+1,root+16,1.52,.14,'soft');add(sui,b+1,root+21,1.52,.14,'soft');});
-  [[0,78,2],[2,81,1],[3,79,2],[5,78,1],[6,73,2],[8,71,1],[9,73,2],[11,74,1],
-   [12,76,2],[14,74,1],[15,73,2],[17,71,1],[18,69,2],[20,71,1],[21,73,3]].forEach(n=>add(sui,n[0],n[1],n[2],.31,'soft'));
-  const ending=score(60,32);
-  // Bach, Orchestral Suite No.3, BWV1068 Air: long-lined string melody with stepwise bass.
-  [[0,74,3],[3,73,1],[4,71,2],[6,73,2],[8,74,3],[11,76,1],[12,78,2],[14,76,2],
-   [16,74,2],[18,73,2],[20,71,2],[22,69,2],[24,71,2],[26,73,2],[28,74,4]].forEach(n=>add(ending,n[0],n[1],n[2],.34,'strings'));
-  const base=[50,49,47,45,43,45,47,49,50,45,47,43,40,45,47,50];
-  base.forEach((m,i)=>{const b=i*2;add(ending,b,m,1.85,.23,'soft');add(ending,b+.25,m+12,1.55,.10,'strings');
-   if(i%2===0)add(ending,b,m+19,1.8,.10,'strings');});
+  // K331 finale: A-minor opening, C-major answer, A-major march and return to the pickup.
+  const noa=score(124,72);
+  const march=[
+   [45,60,64,[71,69,68,69,72,0,74,72]],[45,60,64,[71,72,74,72,71,69,68,69]],
+   [40,59,64,[71,69,68,69,72,0,74,72]],[45,60,64,[71,72,74,72,71,69,69,0]],
+   [48,60,67,[76,74,73,74,77,0,76,74]],[43,59,65,[72,74,76,74,72,71,72,0]],
+   [48,60,64,[76,74,73,74,77,0,79,77]],[43,59,65,[76,77,79,77,76,74,72,0]],
+   [48,60,67,[72,76,79,76,84,79,76,72]],[43,59,65,[71,74,77,74,83,77,74,71]],
+   [45,60,64,[72,76,81,76,84,81,76,72]],[40,59,64,[71,68,71,76,74,72,71,0]],
+   [45,61,64,[69,69,69,69,76,76,76,76]],[45,61,64,[81,76,73,76,81,76,73,76]],
+   [40,62,68,[80,76,74,76,80,76,74,76]],[45,61,64,[81,81,80,81,85,81,76,73]],
+   [42,61,66,[78,78,76,78,81,78,73,69]],[47,62,66,[71,74,78,74,83,78,74,71]],
+   [40,62,68,[76,80,83,80,86,83,80,76]],[45,61,64,[81,76,73,69,73,76,81,0]],
+   [45,61,64,[81,81,81,81,85,85,85,85]],[38,62,66,[86,81,78,81,86,81,78,81]],
+   [40,62,68,[83,80,76,80,83,80,76,74]],[45,61,64,[81,76,73,76,81,0,69,0]],
+   [45,60,64,[72,71,69,68,69,72,76,72]],[43,59,62,[71,72,74,76,74,72,71,0]],
+   [48,60,64,[76,74,72,71,72,76,79,76]],[40,59,64,[74,72,71,69,68,71,76,0]],
+   [45,60,64,[81,76,72,69,72,76,81,76]],[38,57,65,[77,74,69,65,69,74,77,74]],
+   [43,59,65,[79,77,74,71,74,77,79,77]],[48,60,64,[76,72,67,72,76,79,84,0]],
+   [45,60,64,[81,79,76,72,69,72,76,72]],[38,57,65,[74,72,69,65,69,72,74,0]],
+   [40,59,64,[76,74,72,71,68,71,76,74]],[40,59,64,[72,71,69,68,64,68,0,0]]];
+  march.forEach((c,i)=>{const b=i*2,w=swell(i,march.length),major=i>=12&&i<24,put=(t,m,d,v,voice)=>add(noa,b+t,m,d,v*w,voice);
+   c[3].forEach((m,j)=>{if(m)put(j/4,m,.21,j%4===0?.45:.32,major?'keys':'harpsi');});
+   if(i<8||i>=32){put(0,c[0],.72,.25,'keys');put(1,c[0]+(i%2?7:12),.65,.19,'keys');for(const t of [.5,1.5])for(const m of c.slice(1,3))put(t,m,.27,.13,'harpsi');}
+   else if(i<12||i>=24){[0,.5,1,1.5].forEach((t,j)=>put(t,[c[0],c[1],c[2],c[0]+12][j],.37,.19,'keys'));put(.08,c[1],1.73,.10,'strings');put(.08,c[2],1.73,.10,'strings');}
+   else{put(0,c[0],.86,.25,'keys');put(1,c[0]+12,.83,.22,'keys');for(const m of c.slice(1,3)){put(0,m,.39,.14,'harpsi');put(1,m,.39,.14,'harpsi');put(.06,m,1.76,.10,'strings');}put(.75,c[2]+12,.67,.13,'soft');if(i>=20)put(1.5,c[1]+12,.35,.15,'harpsi');}
+  });
+  // Gymnopedie I: alternating Gmaj7/Dmaj7, long melody, minor-coloured middle and return.
+  const sui=score(68,72);
+  const gym=[[43,59,62,66],[50,57,61,66],[43,59,62,66],[50,57,61,66],
+   [43,59,62,66],[50,57,61,66],[43,59,62,66],[50,57,61,66],
+   [43,59,62,66],[50,57,61,66],[47,57,62,66],[42,57,61,64],
+   [40,55,59,62],[45,55,61,64],[38,54,57,61],[43,55,59,62],
+   [47,57,62,66],[42,57,61,64],[40,55,59,62],[45,55,61,64],
+   [38,54,57,61],[43,59,62,66],[50,57,61,66],[50,57,60,66]];
+  const gymTop=[[],[],[],[],[78,81],[79,78],[73,71],[73,74],[69,71],[73,74],[76,74],[73,71],[69,67],[69,73],[74,76],[78,76],[74,73],[71,69],[67,66],[64,67],[69,73],[74,78],[76,73],[69]];
+  gym.forEach((c,i)=>{const b=i*3,w=swell(i,gym.length),put=(t,m,d,v,voice)=>add(sui,b+t,m,d,v*w,voice);
+   put(0,c[0],i>=12&&i<20?1.75:2.55,.28,'soft');
+   if(i<10||i>=20)c.slice(1).forEach((m,j)=>put(1+j*.035,m,1.65-j*.035,.14,'soft'));
+   else if(i<16)c.slice(1).forEach((m,j)=>put(.75+j*.55,m,1.05,.15,'keys'));
+   else{put(2,c[0]+7,.83,.17,'soft');c.slice(1).forEach((m,j)=>put(.5+j*.15,m,2.15-j*.15,.13,'strings'));}
+   if(i>=4&&i<16){put(.12,c[1],2.63,.10,'strings');put(.12,c[3],2.63,.10,'strings');}
+   gymTop[i].forEach((m,j)=>put(j*2,m,j===0?(gymTop[i].length===1?2.65:1.92):.89,.31,'keys'));
+   if(i>=10&&i<20)put(1.5,c[2]+12,1.18,.13,'strings');
+  });
+  // BWV1068 Air: descending bass, singing upper line, sequential middle and composed return.
+  const ending=score(60,80);
+  const air=[[50,57,66,74],[49,57,64,74],[47,54,62,74],[45,54,61,73],
+   [43,55,62,71],[42,54,62,73],[40,55,59,74],[45,55,61,76],
+   [38,54,57,78],[40,55,59,76],[42,57,62,74],[43,55,59,71],
+   [44,56,62,71],[45,57,61,73],[42,57,61,74],[47,54,62,78],
+   [46,55,61,76],[47,54,62,74],[45,57,61,73],[43,55,62,71],
+   [42,54,62,69],[40,55,59,71],[45,55,61,73],[38,54,57,74],
+   [43,55,59,79],[42,54,62,78],[40,55,59,76],[39,54,57,75],
+   [40,55,59,76],[45,57,61,81],[42,57,62,78],[47,54,62,74],
+   [43,55,59,79],[44,56,62,76],[45,57,61,73],[45,55,61,76],
+   [38,54,57,78],[43,55,59,74],[45,55,61,73],[45,55,61,69]];
+  air.forEach((c,i)=>{const b=i*2,w=swell(i,air.length),put=(t,m,d,v,voice)=>add(ending,b+t,m,d,v*w,voice);
+   put(0,c[0],1.83,.24,'soft');
+   if(i<8||i>=36){put(.06,c[1],1.78,.13,'strings');put(.10,c[2],1.75,.13,'strings');}
+   else if(i<24){put(.06,c[1],1.78,.13,'strings');put(.10,c[2],.83,.14,'soft');put(1,c[2]+12,.78,.12,'keys');}
+   else{put(.06,c[1],1.78,.13,'strings');put(.10,c[2],1.75,.13,'strings');put(.25,c[1]+12,.65,.13,'keys');put(1.25,c[2]+12,.58,.14,'soft');put(1,c[0]+12,.8,.13,'soft');}
+   if(i===0)put(0,c[3],5.76,.35,'strings');else if(i>2)put(0,c[3],1.88,.35,'strings');
+   if(i>=8&&i<24)put(.5,c[1]+12,.68,.12,'soft');
+  });
   return {title,rin,noa,sui,ending};
  })();
  window.__PC_CLASSIC_SCORES=CLASSIC_SCORES;
