@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#081119">
 <title>PHYSICAL CRACKER ISORA</title>
 <style>
+html,body,html *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+html input,html textarea{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 :root{color-scheme:dark;font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--bg:#080f18;--bg2:#111f2b;--panel:#0e1926;--edge:#294050;--ink:#edf6f8;--muted:#91a9b9;--accent:#57e7d6;--accent-rgb:87,231,214;--gold:#f5c879;--danger:#fa778c;--ok:#79e9ae}
 *{box-sizing:border-box}html{min-height:100%;background:#081018}body{min-height:100vh;margin:0;color:var(--ink);background:radial-gradient(ellipse at 11% 0%,rgba(var(--accent-rgb),.13),transparent 35%),radial-gradient(ellipse at 100% 90%,#6e297729,transparent 52%),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 42px),var(--bg);transition:background 1.5s,color .5s;overflow-x:hidden}
 body[data-era="1"]{--bg:#060f21;--bg2:#131c37;--panel:#11172d;--edge:#323a68;--accent:#9f8dff;--accent-rgb:159,141,255}
@@ -1545,7 +1547,7 @@ body.auto-phase #gameApp .stage-col .terminal>.terminal-bottom{display:none!impo
  <div class="title-grid"><section class="title-core"><div class="title-small">SINGLE FILE INCREMENTAL PUZZLE / 2026</div><div class="title-symbol">⌘ <span>✧</span></div><h1 id="startTitle">PHYSICAL<br><em>CRACKER</em></h1><p class="title-lead">指先で鍵を探せ。<br>さて、最後には何が待つ？</p><p class="title-desc">小さな暗証番号から始まる妙な総当たりゲーム。思いついた数字を試すもよし、黙って叩くもよし。</p><div class="title-buttons"><button class="title-play" id="startNew" type="button">▶ はじめから</button><button class="title-continue" id="startContinue" type="button">↺ 続きから</button><button id="startHelp" type="button">？ 遊び方</button><button id="startOptions" type="button">⚙ オプション</button><button id="startRecords" type="button">▤ 記録を見る</button><button id="titleFullscreen" type="button">⛶ 全画面・横画面</button></div></section><div class="title-art" aria-hidden="true"><canvas id="titleEnergyCanvas" aria-hidden="true"></canvas><canvas id="titlePixelArt" width="280" height="280"></canvas><div class="title-casing"><div class="title-monitor-glass"><div class="screen-text"><span>ACCESS CONTROL://ONLINE</span><strong>PASS<span class="glitch">WORD</span></strong><span class="cursor-art">_ _ _ _</span><em>ERROR × 000001</em><b>✧ THE GATE AWAKENS ✧</b></div></div><div class="title-stand"></div></div><div class="title-gridlines"></div></div></div>
  <div class="title-bottom">NO EXTERNAL ASSETS ・ PIXEL CODE ・ SYNTH AUDIO</div>
 </div>
-<div id="helpScreen" class="shell-screen" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="sub-screen"><div class="title-small">INSTRUCTION MANUAL</div><h2 id="helpTitle">遊び方</h2><div class="guide-cards"><article><b>01 / 推理</b><p>数字・大小英字・記号のパスワードを推理します。直感ヒントや強化で使える桁照合により、判明した正しい文字は入力欄に固定されます。Backspace／Deleteによる削除は仕様上できません。画面キーボードはJISが既定で、オプションからUSへ切り替えられます。</p></article><article><b>02 / 肉体労働</b><p>1周は11端末（手動9・並列解析2）。手動入力の失敗などで得たコインは、条件を満たすと強化の自動購入に使われます。入力変換も強化項目の一つです。2・4・5・7端末クリア時には提示されたレリックから選択し、攻略を補助できます。後半2端末は並列解析で進みます。</p></article><article><b>03 / 未知のイベント</b><p>途中で予想外のチャレンジが発生することも。出題はプレイ中に確認してください。</p></article><article><b>04 / エンディング</b><p>全端末を攻略し、最後の一打でクリア。相棒3人それぞれに第1・第2周の個別エンディング（全6種）があります。累計3周クリアでパスワード図鑑と相棒の全反応を解放します。クリアした各エンディング画像は「記録と相棒」のギャラリーで閲覧・拡大できます。</p></article></div><button class="title-play close-shell" type="button">戻る</button></div></div>
+<div id="helpScreen" class="shell-screen" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="sub-screen"><div class="title-small">INSTRUCTION MANUAL</div><h2 id="helpTitle">遊び方</h2><div class="guide-cards"><article><b>01 / 推理</b><p>数字・大小英字・記号のパスワードを推理します。直感ヒントや強化で使える桁照合により、判明した正しい文字は入力欄に固定されます。Backspace／Deleteによる削除は仕様上できません。画面キーボードはJISが既定で、オプションからUSへ切り替えられます。</p></article><article><b>02 / 肉体労働</b><p>1周は13端末（手動11・並列解析2）。手動入力の失敗などで得たコインは、条件を満たすと強化の自動購入に使われます。入力変換も強化項目の一つです。2・4・6・8・10端末クリア時には提示されたレリックから選択し、攻略を補助できます。後半2端末は並列解析で進みます。</p></article><article><b>03 / 未知のイベント</b><p>途中で予想外のチャレンジが発生することも。出題はプレイ中に確認してください。</p></article><article><b>04 / エンディング</b><p>全端末を攻略し、最後の一打でクリア。相棒3人それぞれに第1・第2周の個別エンディング（全6種）があります。累計3周クリアでパスワード図鑑と相棒の全反応を解放します。クリアした各エンディング画像は「記録と相棒」のギャラリーで閲覧・拡大できます。</p></article></div><button class="title-play close-shell" type="button">戻る</button></div></div>
 <div id="optionsScreen" class="shell-screen" role="dialog" aria-modal="true" aria-labelledby="optionsTitle"><div class="sub-screen"><div class="title-small">SYSTEM CONFIGURATION</div><h2 id="optionsTitle">オプション</h2><div class="setting-row"><div><b>音声の有効 / 無効</b><p>タイトル・プレイ中・クリア後まで synth BGM と効果音をまとめて制御</p></div><button id="optionsSound" type="button">ON</button></div><div class="setting-row setting-slider-row"><div><b>BGM 音量</b><p>タイトル・相棒別3曲・エンディングのクラシック5曲を基にしたBGM（第2周には相棒別の追加編曲あり）の音量を調整します。</p></div><div class="setting-slider-box"><input id="bgmVolume" type="range" min="0" max="100" step="1" value="72" aria-label="BGM音量"><span id="bgmVolumeValue" class="setting-value">72%</span></div></div><div class="setting-row setting-slider-row"><div><b>効果音 音量</b><p>打鍵音・貨幣音・演出音・相棒のビープ音を調整</p></div><div class="setting-slider-box"><input id="seVolume" type="range" min="0" max="100" step="1" value="82" aria-label="効果音音量"><span id="seVolumeValue" class="setting-value">82%</span></div></div><div class="setting-row"><div><b>画面演出</b><p>光の飛散・カメラ・画面の揺れを抑える</p></div><button id="optionsMotion" type="button">通常</button></div><p class="settings-footnote">音声はブラウザの仕様により操作後に再生されます。設定は自動保存されます。</p><button class="title-play close-shell" type="button">戻る</button></div></div>
 <dialog id="pcEndingGalleryDialog" aria-labelledby="pcEndingGalleryTitle"><h2 id="pcEndingGalleryTitle"></h2><img id="pcEndingGalleryImage" width="320" height="640" alt=""><form method="dialog"><button type="submit" autofocus>閉じる</button></form></dialog>
 <div id="recordsScreen" class="shell-screen" role="dialog" aria-modal="true" aria-labelledby="recordsTitle"><div class="sub-screen"><div class="title-small">PLAYER RECORDS / PARTNERS</div><h2 id="recordsTitle">相棒と冒険の記録</h2><div class="records-scroll" id="recordCards"></div><button class="title-play close-shell" type="button">戻る</button></div></div>
@@ -1568,7 +1570,7 @@ if(qaSandbox){
  storageProto.removeItem=function(key){return undefined};
 }
 
-const CHARSETS={num:NUM,lower:LOW,upper:UP,sym:SYM};const MANUAL_TARGETS=9;
+const CHARSETS={num:NUM,lower:LOW,upper:UP,sym:SYM};let MANUAL_TARGETS=11;
 // Pure telemetry: only the nine human-played targets count toward manual miss rate.
 function evaluatePlayStyle({manualChecks=0,manualMistakes=0,deduceChecks=0,mashChecks=0,actions=0,manualSeconds=0}={}) {
  const checks=Math.max(0,Number(manualChecks)||0);
@@ -2248,7 +2250,7 @@ function renderStats(){document.body.classList.toggle('auto-phase',st.auto&&(st.
  if(u){const needed=upgradeCost(st.upgrades);$('nextUpgrade').textContent=u[0];$('nextUpgradeDesc').textContent=u[1];const progress=pct(cs,needed);$('upgradeFill').style.width=progress+'%';$('upgradePct').textContent=progress.toFixed(0)+'%';$('upgradeMoney').textContent=fmt(cs)+' / '+fmt(needed)+' COINS'+(st.index<u[3]?' ・第'+(u[3]+1)+'端末から':'')}else{$('nextUpgrade').textContent='すべての強化を修めたり';$('nextUpgradeDesc').textContent='人の指を超えた演算が続いている。';$('upgradeFill').style.width='100%';$('upgradePct').textContent='MAX';$('upgradeMoney').textContent='UPGRADE COMPLETE'}
  $('terminalLabel').textContent='TARGET '+String(st.index+1).padStart(2,'0')+' // '+t.n+' DIGITS';$('targetTitle').textContent=t.name;$('phaseLabel').textContent=st.mode==='auto'?'全自動解析':st.mode==='mini'?'特殊認証':'手動解析';$('authPill').textContent=st.mode==='auto'?'AUTO RUNNING':st.mode==='transition'?'ACCESS GRANTED':st.mode==='mini'?'INTERCEPTED':'AWAITING INPUT';$('authPill').classList.add('good');$('keyboardKeys').classList.toggle('hidden',st.mode==='auto');$('mashBtn').style.display='none';$('keyboardPanel').classList.toggle('hidden',st.mode==='auto'||st.victory);
  $('statusLine').textContent=st.mode==='epilogue'?'最後の一打を待っている。どのキーでもいい。':st.victory?'すべてのパスワードを解錠した。':st.mode==='auto'?'無数の候補が高速で流れている。':st.mode==='mini'?'特殊認証を突破せよ。':st.mode==='transition'?'鍵が開いた。次の端末へ移る。':st.buffer.length?(t.n-freeCount(t)+st.buffer.length)+' / '+t.n+'文字準備済み':'文字を打て。確定桁は自動入力済み。';$('inputNote').textContent=st.mode==='auto'?'入力は不要。すべての端末が自動的に解析する。':st.inputStyle==='deduce'?'推理入力：判明済みの桁は自動で埋まり、未知の桁だけ入力。桁照合・一致数を使うと早く解ける。':power.any?'後半は自動で連打入力に切り替わる。好きなキーを押すと文字が補完され、失敗を重ねるほど検証倍率が上がる。':'後半は自動で連打入力に切り替わる。好きなキーを押すと文字が補完され、失敗を重ねるほど検証倍率が上がる。';
- $('eyebrow').textContent=ERAS[st.era].key+' // '+String(st.index+1).padStart(3,'0');$('headline').textContent=st.era>=3?'鍵は、もはや祈りと化した。':st.mode==='auto'?'機械よ、勝手に働け。':st.index===0?'叩け。考えろ。そして忘れろ。':'もっと叩け。演算を増やせ。';$('intro').textContent=st.mode==='auto'?'人の手から解き放たれた解析網を眺めよ。解錠するごとに演算は強くなる。':st.index===0?'最初から数字・英大小・記号が混ざる。手掛かりを読めば解ける。':'数字、英字、記号。桁数が増えても、キーを叩くほど検証が増えていく。';$('phaseDescription').textContent=st.mode==='auto'?'全 '+TARGETS.length+' 件の認証を突破すると終局。速度は端末を突破するほど上昇。':'最初の'+MANUAL_TARGETS+'端末は手動推理。4桁→5桁→6桁→8桁と進む。';
+ $('eyebrow').textContent=ERAS[st.era].key+' // '+String(st.index+1).padStart(3,'0');$('headline').textContent=st.era>=3?'鍵は、もはや祈りと化した。':st.mode==='auto'?'機械よ、勝手に働け。':st.index===0?'叩け。考えろ。そして忘れろ。':'もっと叩け。演算を増やせ。';$('intro').textContent=st.mode==='auto'?'人の手から解き放たれた解析網を眺めよ。解錠するごとに演算は強くなる。':st.index===0?'最初から数字・英大小・記号が混ざる。手掛かりを読めば解ける。':'数字、英字、記号。桁数が増えても、キーを叩くほど検証が増えていく。';$('phaseDescription').textContent=st.mode==='auto'?'全 '+TARGETS.length+' 件の認証を突破すると終局。速度は端末を突破するほど上昇。':'最初の'+MANUAL_TARGETS+'端末は手動推理。前半は短め、後半は長めのパスワードに挑む。';
 }
 let pendingKnownTarget=null;function scheduleKnownCompletion(){const t=st.target;if(st.mode!=='manual'||freeCount(t)!==0||pendingKnownTarget===t)return;pendingKnownTarget=t;setTimeout(()=>{if(pendingKnownTarget===t)pendingKnownTarget=null;if(st.mode==='manual'&&st.target===t&&freeCount(t)===0){const candidate=candidateFromBuffer(t,'');if(candidate===t.secret)completeTarget(candidate);else checkGuess(candidate)}},350)}
 function renderAll(full=false){power=derive();renderStats();rerenderSlots();renderHint();renderTypes();renderAttemptLedger();if(full){renderTargets();renderTrophies();renderMints();renderLog();buildKeyboard();renderCompanion()}renderFinale();scheduleKnownCompletion()}
@@ -2576,7 +2578,7 @@ function reviewStats(){
 function reviewClock(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function reviewDetails(){
  const r=reviewStats(),miss=r.missesPercent===null?'未計測':r.missesPercent+'%';
- return '手動9問 '+reviewClock(r.manualSeconds)+' ／ 検証'+r.checks+'回 ／ ミス率'+miss+' ／ '+r.style+'（機械の失敗を除外）';
+ return '手動'+MANUAL_TARGETS+'問 '+reviewClock(r.manualSeconds)+' ／ 検証'+r.checks+'回 ／ ミス率'+miss+' ／ '+r.style+'（機械の失敗を除外）';
 }
 function finalReviewLine(){
  const r=reviewStats(), total=reviewClock(Math.floor(((st.finishedAt||Date.now())-st.started)/1000));
@@ -2665,7 +2667,7 @@ function showVictory(){completePictureDrawn=false;
  const clock=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
  $('finishTime').textContent=clock(secs);$('finishActions').textContent=actions.toLocaleString('ja-JP');
  $('finishChecks').textContent=(st.manualChecks||0).toLocaleString('ja-JP');
- const manualResult=reviewStats();$('finishFails').textContent=manualResult.missesPercent===null?'—':manualResult.missesPercent+'%';$('finishFails').title='手動9問の誤検証率（自動解析の失敗を除外）';
+ const manualResult=reviewStats();$('finishFails').textContent=manualResult.missesPercent===null?'—':manualResult.missesPercent+'%';$('finishFails').title='手動'+MANUAL_TARGETS+'問の誤検証率（自動解析の失敗を除外）';
  $('victoryStats').textContent=finalReviewLine();$('victoryReflection').textContent=memoryEcho(st.pc23Memories,st.companion)||'最後の一打を、あなたと分け合えてよかった。';pixelSetMood('happy',12000);
  let records={clears:0,bestTime:null,bestActions:null};try{const r=JSON.parse(localStorage.getItem(RECORDS_KEY));if(r&&typeof r==='object')records={...records,...r}}catch{}
  records={...records,...completionRecords()};if(!st.victoryRecorded){pc25SaveRecord(secs,actions);records.clears=(records.clears||0)+1;records.bestTime=records.bestTime===null?secs:Math.min(records.bestTime,secs);records.bestActions=records.bestActions===null?actions:Math.min(records.bestActions,actions);volatileRecords={...records};st.victoryRecorded=true;try{localStorage.setItem(RECORDS_KEY,JSON.stringify(records))}catch{}save(true)}
@@ -3390,7 +3392,7 @@ addPool(5,'secret coffee flower orange banana monkey dragon rabbit summer winter
 
 function init(){installShell();if(qaSandbox){const badge=document.createElement('div');badge.id='qaSandboxBadge';badge.textContent='QA SANDBOX (NO SAVE)';badge.style.cssText='position:fixed;right:8px;bottom:7px;z-index:9999;padding:3px 6px;border:1px solid #58737d;border-radius:4px;background:#061018d9;color:#9bb4bf;font:9px ui-monospace,monospace;letter-spacing:.04em;pointer-events:none';document.body.append(badge)}pc13PrepareBoard();pc12Install();installV9();if(st.victory)st.mode='victory';if(st.mode==='mini'){if(shellOpen==='title'){$('miniModal').classList.remove('show')}else{st.mode='mini';prepareMini()}}power=derive();document.body.classList.toggle('reduce-motion',!!st.reduce);$('soundBtn').textContent=st.sound?'♪ BGM ON':'♪ BGM OFF';$('motionBtn').textContent=st.reduce?'光量 通常':'光量 軽減';renderAll(true);if(!$('assistantDialogue').dataset.ready){$('assistantDialogue').dataset.ready='1';if(validAiSpeech(st.aiSpeech)){const a=st.aiSpeech;pixelSpeechStart(a.text,a.kind);if(speechState){speechState.start=Date.now()-speechState.chars.length*speechState.speed;speechState.displayed=speechState.chars.length;speechState.pos=speechState.chars.length}$('assistantDialogue').textContent=a.text;$('assistantMeta').textContent=a.meta;$('assistantMood').textContent=a.mood;lastAiTalk=Date.now()}else if(!st.eventHistory.length)companionSay('intro','',true)}if(!st.eventHistory.length)log('SYSTEM ONLINE. 4-DIGIT PIN.','');if(st.victory&&shellOpen!=='title')showVictory();if(st.mode==='epilogue'&&!st.finale)startFinale();if(st.mode==='epilogue'&&st.finale?.key)startFinaleReveal(true);window.addEventListener('pagehide',()=>save(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});requestAnimationFrame(loop)}
 // 限定QAフック。通常プレイでは存在しない。
-if(new URLSearchParams(location.search).get('qa')==='1'){window.__PC_QA_VERSION='ISORA-FEVER';window.__PC_QA={sandbox:qaSandbox,music:()=>window.__PC20_MUSIC?.(),resolveKey:(ch)=>nearestAllowedKey(ch,st.target),typedKinds:()=>[...inputTargetKinds(st.target)],setTestClass:(chars,secret)=>{st.target.chars=chars||ALL;st.target.secret=secret;st.buffer='';renderAll(true)},setTestFinale:()=>{st.mode='auto';st.auto=true;st.index=TARGETS.length-1;st.cleared=TARGETS.length;startFinale()},getFinale:()=>st.finale&&({...st.finale}),finaleKey:(ch)=>finaleKey(ch),getReview:()=>({stats:reviewStats(),line:finalReviewLine(),detail:reviewDetails()}),setTestAuto:(id)=>{st.mode='auto';st.auto=true;st.companion=id;st.index=12;st.target=makeTarget(12,'');renderAll(true);document.querySelector('.assistant-dock').classList.add('fever-on')},setTestVictory:()=>{st.victory=true;st.mode='victory';st.cleared=TARGETS.length;st.solved=TARGETS.map((t,i)=>({number:i+1,name:t.name,secret:t.code[0][0],characters:t.n,manual:i<9,checks:2}));st.finishedAt=Date.now();renderAll(true);showVictory()},snapshot:()=>JSON.parse(JSON.stringify(st)),companion:()=>({active:st.companion,collection:JSON.parse(JSON.stringify(aiCollection))}),pixel:(id,part)=>{const layer=pixelLayer(id,part);return {width:layer.width,height:layer.height,data:layer.getContext('2d').getImageData(60,65,1,1).data[3]}},choices:()=>FLIRT_CHOICES.length,chat:(id)=>chooseChat(id),library:()=>({clears:totalClears(),available:totalClears()>=3,count:TARGETS.reduce((s,t)=>s+t.code.length,0)}),talk:(kind,text)=>companionSay(kind,text,true),setCompanion:(id)=>{if(!AI_BY_ID[id])throw Error('not found');st.companion=id;renderCompanion();companionSay('intro','',true)},guess:(s)=>{for(const c of s)inputChar(c)},scan:(n)=>scan(BigInt(n)),finishTarget:()=>completeTarget(st.target.secret),finishMini:()=>miniComplete(),getPower:()=>({...power,batch:power.batch.toString(),yield:power.yield.toString()}),fixed:()=>fixedSlots(st.target),candidate:()=>candidateFromBuffer(st.target),targetPoolSizes:()=>TARGETS.map(x=>x.code.length),targets:()=>TARGETS.map(x=>({name:x.name,n:x.n,spots:x.code.filter(v=>v.length===1).length})),invalid:()=>TARGETS.flatMap((t,i)=>t.code.filter(x=>x[0].length!==t.n||[...x[0]].some(c=>!t.chars.includes(c))).map(x=>({i,name:t.name,code:x[0],n:t.n}))),solved:()=>st.solved,clues:()=>cluesFor(st.target),setTries:(n)=>{st.target.tries=n;st.buffer='';renderAll(true)},setUpgrade:(n)=>{st.upgrades=n;power=derive();renderAll(true)},forceSecret:(secret)=>{if(secret.length!==st.target.n||[...secret].some(c=>!st.target.chars.includes(c)))throw Error('invalid test secret');st.target.secret=secret;const max=space(st.target),dist=targetDistance(TARGETS[st.index]),i=encode(st.target,secret);st.target.origin=String((i-dist+max)%max);st.target.cursor='0';st.target.sparse=[];st.target.history=[];st.target.tries=0;st.target.confirmed=Array(st.target.n).fill(null);st.target.lastMatch=null;st.buffer='';renderAll(true)}}}
+if(new URLSearchParams(location.search).get('qa')==='1'){window.__PC_QA_VERSION='ISORA-FEVER';window.__PC_QA={sandbox:qaSandbox,music:()=>window.__PC20_MUSIC?.(),resolveKey:(ch)=>nearestAllowedKey(ch,st.target),typedKinds:()=>[...inputTargetKinds(st.target)],setTestClass:(chars,secret)=>{st.target.chars=chars||ALL;st.target.secret=secret;st.buffer='';renderAll(true)},setTestFinale:()=>{st.mode='auto';st.auto=true;st.index=TARGETS.length-1;st.cleared=TARGETS.length;startFinale()},getFinale:()=>st.finale&&({...st.finale}),finaleKey:(ch)=>finaleKey(ch),getReview:()=>({stats:reviewStats(),line:finalReviewLine(),detail:reviewDetails()}),setTestAuto:(id)=>{st.mode='auto';st.auto=true;st.companion=id;st.index=12;st.target=makeTarget(12,'');renderAll(true);document.querySelector('.assistant-dock').classList.add('fever-on')},setTestVictory:()=>{st.victory=true;st.mode='victory';st.cleared=TARGETS.length;st.solved=TARGETS.map((t,i)=>({number:i+1,name:t.name,secret:t.code[0][0],characters:t.n,manual:i<MANUAL_TARGETS,checks:2}));st.finishedAt=Date.now();renderAll(true);showVictory()},snapshot:()=>JSON.parse(JSON.stringify(st)),companion:()=>({active:st.companion,collection:JSON.parse(JSON.stringify(aiCollection))}),pixel:(id,part)=>{const layer=pixelLayer(id,part);return {width:layer.width,height:layer.height,data:layer.getContext('2d').getImageData(60,65,1,1).data[3]}},choices:()=>FLIRT_CHOICES.length,chat:(id)=>chooseChat(id),library:()=>({clears:totalClears(),available:totalClears()>=3,count:TARGETS.reduce((s,t)=>s+t.code.length,0)}),talk:(kind,text)=>companionSay(kind,text,true),setCompanion:(id)=>{if(!AI_BY_ID[id])throw Error('not found');st.companion=id;renderCompanion();companionSay('intro','',true)},guess:(s)=>{for(const c of s)inputChar(c)},scan:(n)=>scan(BigInt(n)),finishTarget:()=>completeTarget(st.target.secret),finishMini:()=>miniComplete(),getPower:()=>({...power,batch:power.batch.toString(),yield:power.yield.toString()}),fixed:()=>fixedSlots(st.target),candidate:()=>candidateFromBuffer(st.target),targetPoolSizes:()=>TARGETS.map(x=>x.code.length),targets:()=>TARGETS.map(x=>({name:x.name,n:x.n,spots:x.code.filter(v=>v.length===1).length})),invalid:()=>TARGETS.flatMap((t,i)=>t.code.filter(x=>x[0].length!==t.n||[...x[0]].some(c=>!t.chars.includes(c))).map(x=>({i,name:t.name,code:x[0],n:t.n}))),solved:()=>st.solved,clues:()=>cluesFor(st.target),setTries:(n)=>{st.target.tries=n;st.buffer='';renderAll(true)},setUpgrade:(n)=>{st.upgrades=n;power=derive();renderAll(true)},forceSecret:(secret)=>{if(secret.length!==st.target.n||[...secret].some(c=>!st.target.chars.includes(c)))throw Error('invalid test secret');st.target.secret=secret;const max=space(st.target),dist=targetDistance(TARGETS[st.index]),i=encode(st.target,secret);st.target.origin=String((i-dist+max)%max);st.target.cursor='0';st.target.sparse=[];st.target.history=[];st.target.tries=0;st.target.confirmed=Array(st.target.n).fill(null);st.target.lastMatch=null;st.buffer='';renderAll(true)}}}
 /* v15 polish: denser layout, slider-based audio control, richer chatter, stronger fever writing. */
 (function v15Polish(){
  const style=document.createElement('style');
@@ -4086,15 +4088,13 @@ function pcShuffleTake(pool,count,exclude=[]){
 }
 function pcBuildRunTargets(companion,runNo){
  const history=new Set(pcCampaign.targetHistory||[]);
- let unseen=TARGET_BANK.filter((t,i)=>!history.has(i));
- for(let i=unseen.length-1;i>0;i--){const j=rand(i+1);[unseen[i],unseen[j]]=[unseen[j],unseen[i]]}
- let pool=unseen.slice();
- if(pool.length<11){
-  const fill=TARGET_BANK.filter(t=>!pool.includes(t));
-  for(let i=fill.length-1;i>0;i--){const j=rand(i+1);[fill[i],fill[j]]=[fill[j],fill[i]]}
-  pool.push(...fill.slice(0,11-pool.length));
- }
- const targets=pool.slice(0,11).sort((a,b)=>a.n-b.n);
+ // Prefer unseen entries within each length band; recycle only within that band.
+ const take=(min,max,count)=>{
+  const pool=TARGET_BANK.filter(t=>t.n>=min&&t.n<=max&&t.code.some(x=>validPuzzleEntry(x,t)));
+  const unseen=pcShuffleTake(pool.filter(t=>!history.has(TARGET_BANK.indexOf(t))),count);
+  return unseen.concat(pcShuffleTake(pool.filter(t=>!unseen.includes(t)),count-unseen.length));
+ };
+ const targets=[...take(4,6,3),...take(8,9,3),...take(10,11,1),...take(12,14,3),...take(15,16,1),...take(17,20,2)].sort((a,b)=>a.n-b.n);
  return {targets,ids:targets.map(t=>TARGET_BANK.indexOf(t)),seed:(Date.now()+rand(1000000))>>>0};
 }
 const pcBaseChooseCompanion=chooseCompanion;
@@ -4105,6 +4105,7 @@ fresh=function(){
  const runNo=Math.min(2,(pcCampaign.clears[id]||0)+1);
  const plan=pcBuildRunTargets(id,runNo);
  TARGETS=plan.targets;
+ MANUAL_TARGETS=TARGETS.length-2;
  const next=pcBaseFresh();
  next.companion=id;
  next.campaignRun=runNo;
@@ -4124,14 +4125,16 @@ const pcBaseLoad=load;
 load=function(){
  let raw=null;
  try{raw=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{}
- if(raw&&Array.isArray(raw.runTargetIds)&&raw.runTargetIds.length>=10){
+ if(raw&&Array.isArray(raw.runTargetIds)&&[11,13].includes(raw.runTargetIds.length)&&!qaSandbox){
   const restored=raw.runTargetIds.map(i=>TARGET_BANK[i]).filter(Boolean);
   if(restored.length===raw.runTargetIds.length)TARGETS=restored;
+  else TARGETS=pcBuildRunTargets(pcSelectedCompanion,1).targets;
  }else{
   const id=AI_BY_ID[raw?.companion]?raw.companion:pcSelectedCompanion;
   const plan=pcBuildRunTargets(id,Math.min(2,(pcCampaign.clears[id]||0)+1));
   TARGETS=plan.targets;
  }
+ MANUAL_TARGETS=TARGETS.length-2;
  const state=pcBaseLoad();
  if(!Array.isArray(state.runTargetIds))state.runTargetIds=TARGETS.map(t=>TARGET_BANK.indexOf(t));
  if(!Number.isInteger(state.campaignRun))state.campaignRun=Math.min(2,(pcCampaign.clears[state.companion]||0)+1);
@@ -4179,8 +4182,8 @@ if(!st.companion||!AI_BY_ID[st.companion])st.companion=pcSelectedCompanion;
 pcSelectedCompanion=st.companion;
 if(!Array.isArray(st.runTargetIds)||st.runTargetIds.length!==TARGETS.length)st.runTargetIds=TARGETS.map(t=>TARGET_BANK.indexOf(t));
 
-/* 11 targets per run: nine player-led terminals and two parallel terminals.
-   All fifty authored bank entries remain available across the six runs. */
+/* New runs: eleven player-led terminals and two parallel terminals.
+   Existing eleven-terminal saves retain their original target sequence. */
 function pcRegisterCampaignClear(){
  if(st.campaignRegistered)return;
  const id=AI_BY_ID[st.companion]?st.companion:'rin';
@@ -4421,12 +4424,30 @@ function pcShowRelicOffer(){
  st.relicOffer.forEach((relic,index)=>{
   const b=document.createElement('button');b.type='button';b.className='pc-relic-choice';
   const n=document.createElement('small');n.textContent='SIGNAL '+String(index+1).padStart(2,'0');
+  const badge=document.createElement('kbd');badge.className='pc-relic-key';badge.textContent=['1/A','2/S','3/D'][index];n.append(badge);
   const name=document.createElement('strong');name.textContent=relic.name;
   const detail=document.createElement('span');detail.textContent=relic.desc;
   b.append(n,name,detail);b.addEventListener('click',()=>pcChooseRelic(relic.id));options.append(b);
  });
  overlay.classList.add('show');
 }
+// Window capture precedes every existing document-level keyboard handler.
+// Consume repeats of the selecting key until release, even after the overlay closes.
+const pcRelicHeldKeys=new Set();
+window.addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase(),index=['1','2','3','a','s','d'].indexOf(key);
+ const physical=e.code||key;
+ if(pcRelicHeldKeys.has(physical)){e.preventDefault();e.stopImmediatePropagation();return}
+ if(index<0||!$('pcRelicOverlay')?.classList.contains('show'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ pcRelicHeldKeys.add(physical);
+ $('pcRelicOptions')?.querySelectorAll('.pc-relic-choice')[index%3]?.click();
+},true);
+window.addEventListener('keyup',e=>{
+ if(pcRelicHeldKeys.delete(e.code||e.key.toLowerCase())){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+window.addEventListener('blur',()=>pcRelicHeldKeys.clear());
 function pcChooseRelic(id){
  const relic=PC_RELICS.find(x=>x.id===id);if(!relic||!st.relicOffer?.some(x=>x.id===id))return;
  st.relics=Array.isArray(st.relics)?st.relics:[];
@@ -4565,7 +4586,7 @@ completeTarget=function(secret){
  pcBaseCompleteTarget(secret);
  if(st.cleared>before){
   if(oneShot)setTimeout(()=>{if(st.companion)companionSay('oneShot','',true)},420);
-  const milestones=[2,4,5,7];
+  const milestones=TARGETS.length===11?[2,4,5,7]:[2,4,6,8,10];
   if(milestones.includes(st.cleared)&&st.cleared<TARGETS.length&&!st.relicMilestones?.includes(st.cleared)){
    st.relicMilestones=Array.isArray(st.relicMilestones)?st.relicMilestones:[];
    st.relicMilestones.push(st.cleared);
@@ -4746,6 +4767,7 @@ function pcInstallCampaignStyles(){
  .pc-relic-choice{min-height:145px;padding:14px 11px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;border:1px solid #46677a;border-radius:9px;background:#0b1e2d;color:#eaf5f8}
  .pc-relic-choice:hover{border-color:var(--gold);background:#173141}
  .pc-relic-choice small{font:10px ui-monospace,monospace;color:var(--gold)}
+  .pc-relic-key{display:inline-block;margin-left:7px;padding:2px 5px;border:1px solid var(--edge);border-radius:4px;color:var(--accent);font:10px ui-monospace,monospace}
  .pc-relic-choice strong{font-size:15px;color:var(--accent)}
  .pc-relic-choice span{font-size:11px;line-height:1.65;color:#b1c7d2}
  .pc-relic-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
