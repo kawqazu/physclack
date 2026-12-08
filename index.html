@@ -815,7 +815,7 @@ body.auto-phase #gameApp .stage-col .terminal>.target-meta{grid-row:5!important;
 #gameApp>.game-board{grid-template-columns:minmax(0,56.37fr) minmax(0,43.63fr)!important;grid-template-rows:minmax(0,1fr) 325px!important;}
 #titleScreen .title-grid{width:calc(var(--pc-layout-w,1280px) - 76px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
 #titleScreen .title-art{width:100%!important;}
-@media (min-aspect-ratio:19/9){#titleScreen #titlePixelArt{width:560px!important;height:560px!important;max-width:100%!important;max-height:610px!important;}}
+/* Removed: ultrawide viewport must not enlarge titlePixelArt independently. */
 
 #gameApp>.game-board>#keyboardPanel{height:325px!important;min-height:325px!important;max-height:325px!important;padding:7px 9px!important;border-color:#6b9ca7!important;}
 #gameApp .stage-col{display:block!important;position:relative!important;}
@@ -3258,12 +3258,12 @@ function coinBurst(amount,force=false){
 const PC12_WIDTH=1280,PC12_HEIGHT=720;
 function pc12Fit(){
  const vw=Math.max(1,window.innerWidth),vh=Math.max(1,window.innerHeight);
- const layoutWidth=Math.max(PC12_WIDTH,Math.min(1920,Math.round(PC12_HEIGHT*vw/vh)));
- const zoom=Math.max(.12,Math.min(vw/layoutWidth,vh/PC12_HEIGHT));
+ const layoutWidth=PC12_WIDTH;
+ const zoom=Math.min(vw/layoutWidth,vh/PC12_HEIGHT);
  document.documentElement.style.setProperty('--pc-layout-w',layoutWidth+'px');
  document.documentElement.style.setProperty('--pc-scale',String(zoom));
- document.documentElement.style.setProperty('--pc-x',Math.round((vw-layoutWidth*zoom)/2)+'px');
- document.documentElement.style.setProperty('--pc-y',Math.round((vh-PC12_HEIGHT*zoom)/2)+'px');
+ document.documentElement.style.setProperty('--pc-x',((vw-layoutWidth*zoom)/2)+'px');
+ document.documentElement.style.setProperty('--pc-y',((vh-PC12_HEIGHT*zoom)/2)+'px');
  document.body.dataset.hud='hd';
 }
 const PC12_FEVER_LINES={
@@ -3285,6 +3285,8 @@ function pc12Install(){if(pc12ControlsInstalled)return;pc12ControlsInstalled=tru
  pc12Fit();
  window.addEventListener('resize',pc12Fit,{passive:true});
  window.addEventListener('orientationchange',pc12Fit,{passive:true});
+ window.visualViewport?.addEventListener('resize',pc12Fit,{passive:true});
+ window.screen?.orientation?.addEventListener?.('change',pc12Fit);
  document.addEventListener('fullscreenchange',pc12Fit);
  $('gameFullscreen').addEventListener('click',pc12ToggleFullscreen);
  $('titleFullscreen').addEventListener('click',pc12ToggleFullscreen);
@@ -5699,6 +5701,197 @@ body[data-companion='sui'] #gameApp .assistant-dock::after{
 #pcEndingGalleryDialog h2{font-size:15px;margin:0}
 #pcEndingGalleryImage{display:block;width:100%;height:min(640px,calc(96dvh - 110px));object-fit:contain}
 #pcEndingGalleryDialog button{padding:8px 24px;border:1px solid var(--accent);background:var(--accent);color:#081119;border-radius:5px}
+</style>
+
+<style id="pc12-fixed-stage-final">
+/* Round 5: every primary surface is one fixed 1280×720 stage. */
+#gameApp,
+#titleScreen,#helpScreen,#optionsScreen,#recordsScreen,
+#miniModal,#victoryModal,#companionModal,#passwordLibraryModal{
+ position:fixed!important;
+ inset:auto!important;
+ top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+ width:1280px!important;min-width:1280px!important;max-width:1280px!important;
+ height:720px!important;min-height:720px!important;max-height:720px!important;
+ box-sizing:border-box!important;
+ transform-origin:0 0!important;
+ transform:translate3d(var(--pc-x,0px),var(--pc-y,0px),0) scale(var(--pc-scale,1))!important;
+}
+#titleScreen.shell-screen{
+ padding:0!important;
+ overflow:hidden!important;
+}
+#titleScreen .title-grid{
+ display:grid!important;
+ grid-template-columns:600px 592px!important;
+ grid-template-rows:1fr!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:12px!important;
+ width:1204px!important;
+ height:654px!important;
+ max-width:none!important;
+ overflow:visible!important;
+}
+#titleScreen .title-core{
+ grid-column:1!important;grid-row:1!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:center!important;
+ width:600px!important;height:620px!important;min-height:620px!important;max-height:620px!important;
+ padding:18px 24px!important;margin:0!important;
+ overflow:hidden!important;box-sizing:border-box!important;
+ text-align:left!important;
+}
+#titleScreen .title-core>.title-small,
+#titleScreen .title-core>.title-symbol,
+#titleScreen .title-core>h1,
+#titleScreen .title-core>.title-lead,
+#titleScreen .title-core>.title-desc,
+#titleScreen .title-core>#pcCampaignPicker,
+#titleScreen .title-core>.title-buttons{
+ flex:0 0 auto!important;
+}
+#titleScreen .title-core>.title-small{
+ font-size:10px!important;line-height:12px!important;letter-spacing:.16em!important;
+}
+#titleScreen .title-core>.title-symbol{
+ display:block!important;font-size:38px!important;line-height:1!important;
+ margin:0!important;
+}
+#titleScreen .title-core>.title-symbol span{font-size:20px!important}
+#titleScreen .title-core>h1{
+ font-size:68px!important;line-height:.92!important;
+ margin:5px 0 7px!important;letter-spacing:-.052em!important;
+}
+#titleScreen .title-core>.title-lead{
+ font-size:20px!important;line-height:1.32!important;
+ max-width:540px!important;margin:0!important;
+}
+#titleScreen .title-core>.title-desc{
+ font-size:11.5px!important;line-height:1.45!important;
+ max-width:515px!important;margin:7px 0 0!important;
+}
+#titleScreen #pcCampaignPicker{
+ width:100%!important;max-width:500px!important;
+ margin:10px 0 0!important;padding:8px 10px!important;
+ box-sizing:border-box!important;
+}
+#titleScreen #pcCampaignPicker .pc-campaign-label{
+ font-size:10px!important;line-height:13px!important;margin:0 0 5px!important;
+}
+#titleScreen #pcCampaignPicker .pc-campaign-options{gap:6px!important}
+#titleScreen #pcCampaignPicker .pc-campaign-option{
+ padding:7px 4px!important;gap:2px!important;min-height:0!important;
+}
+#titleScreen #pcCampaignPicker .pc-campaign-option strong{font-size:12px!important;line-height:14px!important}
+#titleScreen #pcCampaignPicker .pc-campaign-option small{font-size:9px!important;line-height:11px!important}
+#titleScreen #pcCampaignPicker .pc-campaign-progress{
+ margin-top:5px!important;font-size:9px!important;line-height:11px!important;
+}
+#titleScreen .title-buttons{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;justify-items:stretch!important;
+ width:100%!important;max-width:540px!important;
+ margin:10px 0 0!important;gap:8px!important;
+}
+#titleScreen .title-buttons button{
+ min-width:0!important;min-height:42px!important;height:42px!important;
+ padding:8px 10px!important;font-size:13px!important;line-height:1.2!important;
+}
+#titleScreen .title-art{
+ grid-column:2!important;grid-row:1!important;order:0!important;
+ display:grid!important;place-items:center!important;
+ width:592px!important;height:620px!important;min-height:620px!important;max-height:620px!important;
+ overflow:hidden!important;
+}
+#titleScreen #titlePixelArt{
+ display:block!important;position:relative!important;
+ width:470px!important;height:470px!important;
+ min-width:470px!important;min-height:470px!important;
+ max-width:470px!important;max-height:470px!important;
+ aspect-ratio:1!important;object-fit:contain!important;margin:0!important;
+}
+#titleScreen #titleEnergyCanvas{
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+}
+#titleScreen .title-bottom{
+ position:absolute!important;left:50%!important;right:auto!important;
+ bottom:10px!important;transform:translateX(-50%)!important;
+ font-size:9px!important;line-height:12px!important;letter-spacing:.14em!important;
+ white-space:nowrap!important;z-index:5!important;
+}
+/* The ending surface must not revert to a viewport-sized native modal. */
+#victoryModal.modal{
+ inset:auto!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+ width:1280px!important;min-width:1280px!important;max-width:1280px!important;
+ height:720px!important;min-height:720px!important;max-height:720px!important;
+ padding:12px!important;overflow:hidden!important;
+ transform-origin:0 0!important;
+ transform:translate3d(var(--pc-x,0px),var(--pc-y,0px),0) scale(var(--pc-scale,1))!important;
+}
+#victoryModal .victory-v8{
+ width:1228px!important;max-width:none!important;
+ height:664px!important;min-height:0!important;max-height:664px!important;
+ padding:12px!important;gap:8px!important;
+ box-sizing:border-box!important;
+}
+/* Keep modal content inside the fixed stage rather than using viewport-relative caps. */
+#miniModal .modal-box,#companionModal .modal-box,#passwordLibraryModal .modal-box{
+ max-height:calc(100% - 40px)!important;
+}
+#companionModal .companion-book,#passwordLibraryModal .library-box{
+ max-height:calc(100% - 40px)!important;
+}
+
+/* Keep viewport-relative legacy breakpoints from changing the fixed stage's internals. */
+#helpScreen.shell-screen,#optionsScreen.shell-screen,#recordsScreen.shell-screen{
+ padding:50px!important;
+}
+#helpScreen .sub-screen,#optionsScreen .sub-screen,#recordsScreen .sub-screen{
+ padding:30px!important;
+}
+#helpScreen .sub-screen h2,#optionsScreen .sub-screen h2,#recordsScreen .sub-screen h2{
+ font-size:48px!important;
+}
+#helpScreen .guide-cards{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+}
+#helpScreen .guide-cards article{padding:17px!important}
+#helpScreen .guide-cards p{font-size:13px!important;line-height:1.75!important}
+#optionsScreen .setting-row{padding:15px 0!important}
+#miniModal.modal,#companionModal.modal,#passwordLibraryModal.modal{padding:20px!important}
+#companionModal .modal-box,#passwordLibraryModal .modal-box{
+ max-height:680px!important;padding:28px 25px!important;
+}
+#miniModal .modal-box{
+ max-height:650px!important;padding:12px 25px!important;
+}
+#miniModal .modal-box h2{font-size:26px!important}
+#companionModal .modal-box h2,#passwordLibraryModal .modal-box h2{font-size:35px!important}
+#companionModal .companion-book{
+ width:800px!important;max-width:calc(100% - 40px)!important;max-height:680px!important;
+}
+#passwordLibraryModal .library-box{
+ width:860px!important;max-width:calc(100% - 40px)!important;max-height:680px!important;
+}
+#passwordLibraryModal .library-items{max-height:403px!important}
+#passwordLibraryModal .password-line strong{font-size:12px!important}
+#victoryModal .victory-overview{
+ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;gap:12px!important;
+}
+#victoryModal .victory-text{grid-column:2!important;grid-row:1!important}
+#victoryModal .victory-overview h2{font-size:25px!important}
+#victoryModal .victory-nav button{font-size:20px!important}
+#victoryModal .victory-footer #playAgain{font-size:18px!important}
+#gameApp #keyboardPanel .pc13-keyrow>.key{font-size:15px!important}
+#gameApp #keyboardPanel .pc19-always-row .key{font-size:18px!important}
+#gameApp .stage-col .terminal .slot{font-size:20px!important}
+#gameApp .stage-col .spectacle #slots .slot{font-size:22px!important}
+#gameApp .companion-col .stat:has(#labelCoins)>#statCoins{font-size:19px!important}
+#gameApp .pc21-pass{font-size:15px!important}
+#miniModal .mini-letter{width:44px!important;height:58px!important;font-size:30px!important}
+
 </style>
 
 </body>
